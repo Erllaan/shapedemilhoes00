@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Trainer Partner</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #0d1117 0%, #171d2b 100%);
+            font-size: 18px;
+            padding: 20px;
+        }
+
+        .container {
+            background: #161b22;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+            border: 1px solid #30363d;
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #58a6ff;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.2);
+            padding-bottom: 15px;
+            border-bottom: 1px solid #30363d;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #58a6ff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+             font-size: 1.5em;
+             margin-bottom: 10px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 400;
+            color: #8b949e;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        .treino-container input[type="text"],
+        .treino-container textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background: #0d1117;
+            color: #c9d1d9;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 1em;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        .treino-container input[type="text"]:focus,
+        .treino-container textarea:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.3);
+            outline: none;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        .treino-dia {
+            border: 1px solid #30363d;
+            background: #1c2128;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            position: relative;
+            transition: box-shadow 0.3s;
+        }
+        
+        .treino-dia:hover {
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.1);
+        }
+        
+        .treino-dia.draggable:hover {
+             cursor: grab;
+        }
+
+        .treino-dia h3 {
+            margin-top: 0;
+            color: #58a6ff;
+            font-size: 1.5em;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+        }
+        
+        .treino-dia .remover {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #f87171;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        
+        .treino-dia .remover:hover {
+            color: #dc2626;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .tecnicas-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            flex-basis: calc(33.333% - 15px);
+            min-width: 150px;
+        }
+        
+        .tecnicas-group .checkbox-item {
+             flex-basis: calc(50% - 15px);
+        }
+
+        .checkbox-item label {
+            font-weight: 300;
+            font-size: 1em;
+            color: #c9d1d9;
+            margin-bottom: 0;
+        }
+        
+        .form-section {
+            background: #1c2128;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #30363d;
+        }
+
+        .form-section h2 {
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #58a6ff;
+        }
+
+        .add-dia, .btn-primary, .btn-secondary, .modal-footer button {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            margin-top: 15px;
+        }
+        
+        .add-dia {
+            background-color: #58a6ff;
+            box-shadow: 0 5px 15px rgba(88, 166, 255, 0.3);
+        }
+
+        .add-dia:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 166, 255, 0.4);
+        }
+
+        .btn-primary, .modal-footer button {
+            background-color: #38c172;
+            box-shadow: 0 5px 15px rgba(56, 193, 114, 0.3);
+        }
+        
+        .btn-primary:hover, .modal-footer button:hover {
+            background-color: #2b9e59;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(56, 193, 114, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: #555;
+            box-shadow: none;
+            margin-bottom: 20px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+        }
+
+        #treinoPreview {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        #treinoPreview .form-section {
+            background: #1c2128;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #30363d;
+        }
+
+        /* --- Estilos da Pré-Visualização (Melhorados) --- */
+        .treino-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+            padding-bottom: 20px;
+        }
+        
+        .treino-item {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .treino-item:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .treino-item.dragging {
+            opacity: 0.5;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .treino-item .remover {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #f87171;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        
+        .treino-item .remover:hover {
+            color: #dc2626;
+        }
+        
+        .treino-item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .treino-item-header h4 {
+            margin: 0;
+            flex-grow: 1;
+            color: #58a6ff;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .treino-item-header input[type="text"] {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #c9d1d9;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .treino-item-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+        
+        .treino-item-body .input-group {
+            display: flex;
+            flex-direction: column;
+            flex-basis: 150px;
+            flex-grow: 1;
+        }
+
+        .treino-item-body label {
+            font-size: 0.9em;
+            color: #8b949e;
+            margin-bottom: 5px;
+        }
+
+        .treino-item-body input {
+            padding: 10px;
+            margin: 0;
+            font-size: 1em;
+            background: #0d1117;
+        }
+        
+        .treino-item textarea {
+            width: 100%;
+            min-height: 80px;
+            resize: vertical;
+            padding: 10px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background: #0d1117;
+            color: #c9d1d9;
+            font-size: 1em;
+        }
+
+        .treino-item .grip-handle {
+            cursor: grab;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 5px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .treino-item .grip-handle:hover {
+            opacity: 1;
+        }
+
+        .treino-item .grip-handle::before, .treino-item .grip-handle::after, .treino-item .grip-handle span {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: #8b949e;
+            border-radius: 1px;
+        }
+        
+        .adicionar-exercicio-btn {
+            background-color: #58a6ff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: auto;
+            margin-top: 10px;
+            align-self: flex-start;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .adicionar-exercicio-btn:hover {
+            background-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+        
+        .tecnica-info {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #8b949e;
+            padding: 10px;
+            border-left: 3px solid #58a6ff;
+            margin-top: 10px;
+            background: #11151a;
+            border-radius: 4px;
+        }
+        
+        /* Modal de sugestão de exercícios */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #161b22;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid #30363d;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #8b949e;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal h3 {
+             color: #c9d1d9;
+             border-bottom: 1px solid #30363d;
+             padding-bottom: 10px;
+             margin-top: 0;
+        }
+
+        .exercicios-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .exercicio-sugestao {
+            background: #1c2128;
+            color: #c9d1d9;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #30363d;
+        }
+
+        .exercicio-sugestao:hover {
+            background-color: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .exercicio-sugestao.selected {
+            background-color: #38c172;
+            color: #fff;
+            border-color: #38c172;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(56, 193, 114, 0.4);
+        }
+
+        .modal-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .checkbox-item {
+                flex-basis: calc(50% - 15px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .checkbox-item {
+                flex-basis: 100%;
+            }
+            .add-dia, .btn-primary, .btn-secondary, .modal-footer button {
+                 font-size: 1em;
+            }
+            .treino-item-body {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .treino-item-body .input-group {
+                flex-basis: auto;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Trainer Partner</h1>
+        <form id="treinoForm">
+            <div id="formularioInicial">
+                <div class="form-section">
+                    <h2>Informações do Aluno</h2>
+                    <label for="nome_aluno">Nome do Aluno:</label>
+                    <input type="text" id="nome_aluno" required>
+
+                    <label for="dificuldade">Nível de Dificuldade:</label>
+                    <select id="dificuldade" required>
+                        <option value="Iniciante">Iniciante</option>
+                        <option value="Intermediario">Intermediario</option>
+                        <option value="Avancado">Avançado</option>
+                    </select>
+
+                    <label for="objetivo">Objetivo do Treino:</label>
+                    <select id="objetivo" required>
+                        <option value="Emagrecimento">Emagrecimento</option>
+                        <option value="Hipertrofia">Hipertrofia</option>
+                        <option value="Condicionamento Físico Geral">Condicionamento Físico Geral</option>
+                    </select>
+                    
+                    <input type="checkbox" id="incluir_descricao">
+                    <label for="incluir_descricao" style="display:inline; font-weight:300;">Incluir descrições detalhadas dos exercícios</label>
+                </div>
+
+                <div class="form-section">
+                    <h2>Análise Nutricional</h2>
+                    <label for="peso">Peso (kg):</label>
+                    <input type="number" id="peso" step="0.1" required>
+
+                    <label for="altura">Altura (cm):</label>
+                    <input type="number" id="altura" required>
+
+                    <label for="idade">Idade:</label>
+                    <input type="number" id="idade" required>
+                    
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo" required>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Feminino">Feminino</option>
+                    </select>
+
+                    <label for="fator_atividade">Nível de Atividade Física:</label>
+                    <select id="fator_atividade" required>
+                        <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+                        <option value="1.375">Levemente Ativo (exercício leve 1-3 dias/semana)</option>
+                        <option value="1.55">Moderadamente Ativo (exercício moderado 3-5 dias/semana)</option>
+                        <option value="1.725">Muito Ativo (exercício intenso 6-7 dias/semana)</option>
+                        <option value="1.9">Extremamente Ativo (exercício muito intenso, 2x ao dia)</option>
+                    </select>
+                </div>
+                
+                <div id="diasDeTreino">
+                    <h2>Planilha de Treino</h2>
+                </div>
+                
+                <button type="button" class="add-dia" onclick="adicionarDiaTreino()">+ Adicionar Dia de Treino</button>
+                <button type="button" class="btn-primary" onclick="gerarTreino()">Gerar Treino</button>
+            </div>
+        </form>
+        
+        <div id="treinoPreview">
+            <div class="form-section">
+                <h2>Pré-visualização do Treino</h2>
+                <div id="treinosPreviewContainer"></div>
+                <button type="button" class="btn-secondary" onclick="voltarParaFormulario()">← Voltar e Editar Formulário</button>
+                <button type="button" class="btn-primary" onclick="gerarPDFFinal()">Gerar PDF Final</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exercicioModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="fecharModal()">&times;</span>
+            <h3>Sugestões de Exercícios</h3>
+            <div id="exerciciosList" class="exercicios-list">
+                </div>
+            <div class="modal-footer">
+                <button onclick="adicionarExerciciosSelecionados()">Adicionar Selecionados</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+const EXERCICIOS = [
+    // PEITO
+    { "nome": "Supino reto com barra", "grupoMuscular": "Peito", "grupoExercicio": "Supino Reto", "subGrupo": "Médio", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Deitado em banco reto, segure a barra com pegada um pouco mais aberta que os ombros. Abaixe a barra até o peito e empurre até estender os braços." },
+    { "nome": "Supino reto com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Supino Reto", "subGrupo": "Médio", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x8" }, "descricao": "Deitado em banco reto, segure um halter em cada mão com palmas para frente. Empurre para cima até estender os braços e abaixe controladamente." },
+    { "nome": "Supino inclinado com barra", "grupoMuscular": "Peito", "grupoExercicio": "Supino Inclinado", "subGrupo": "Superior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Deitado em banco inclinado (30-45°), segure a barra com pegada um pouco mais aberta que os ombros. Abaixe até a parte superior do peito e empurre." },
+    { "nome": "Supino inclinado com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Supino Inclinado", "subGrupo": "Superior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x8" }, "descricao": "Deitado em banco inclinado, segure halteres com palmas para frente. Empurre para cima e abaixe controladamente." },
+    { "nome": "Supino declinado com barra", "grupoMuscular": "Peito", "grupoExercicio": "Supino Declinado", "subGrupo": "Inferior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Deitado em banco declinado, segure a barra com pegada ligeiramente aberta. Abaixe até a parte inferior do peito e empurre." },
+    { "nome": "Supino declinado com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Supino Declinado", "subGrupo": "Inferior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x8" }, "descricao": "Deitado em banco declinado, segure halteres com palmas para frente. Abaixe até o peito e empurre." },
+    { "nome": "Supino reto na máquina", "grupoMuscular": "Peito", "grupoExercicio": "Supino Reto", "subGrupo": "Médio", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-12", "Intermediario": "4x8-10", "Avancado": "5x8" }, "descricao": "Sentado na máquina, posicione as mãos nas alças à altura do peito. Empurre até estender os braços e retorne." },
+    { "nome": "Supino inclinado na máquina", "grupoMuscular": "Peito", "grupoExercicio": "Supino Inclinado", "subGrupo": "Superior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-12", "Intermediario": "4x8-10", "Avancado": "5x8" }, "descricao": "Sentado na máquina inclinada, segure as alças na altura do peito superior. Empurre e retorne controladamente." },
+    { "nome": "Crucifixo reto com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Crucifixo Reto", "subGrupo": "Médio", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "4x8-10" }, "descricao": "Deitado em banco reto, braços semiflexionados, abra os halteres lateralmente até alongar o peitoral e feche." },
+    { "nome": "Crucifixo inclinado com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Crucifixo Inclinado", "subGrupo": "Superior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "4x8-10" }, "descricao": "Deitado em banco inclinado, braços semiflexionados, abra lateralmente até alongar o peitoral superior e feche." },
+    { "nome": "Crucifixo na polia baixa em pé", "grupoMuscular": "Peito", "grupoExercicio": "Crucifixo", "subGrupo": "Superior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "4x10-12" }, "descricao": "Em pé, segure as polias baixas, cruze os braços à frente do corpo e retorne controlado." },
+    { "nome": "Crucifixo na polia alta em pé (crossover)", "grupoMuscular": "Peito", "grupoExercicio": "Crucifixo", "subGrupo": "Inferior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "4x10-12" }, "descricao": "Em pé, segure as polias altas, puxe para frente e cruze os braços à altura do peito, retorne." },
+    { "nome": "Peck deck (voador)", "grupoMuscular": "Peito", "grupoExercicio": "Peck Deck", "subGrupo": "Médio", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "4x8-10" }, "descricao": "Sentado na máquina, posicione os braços nas almofadas laterais, feche os braços à frente e retorne." },
+    { "nome": "Pullover com halteres", "grupoMuscular": "Peito", "grupoExercicio": "Pullover", "subGrupo": "Médio", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "4x8-10" }, "descricao": "Deitado em banco, segure halter com ambas as mãos acima do peito. Abaixe atrás da cabeça e retorne." },
+    { "nome": "Pullover com barra", "grupoMuscular": "Peito", "grupoExercicio": "Pullover", "subGrupo": "Médio", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "4x8-10" }, "descricao": "Deitado em banco, segure barra com ambas as mãos. Abaixe atrás da cabeça e retorne." },
+    { "nome": "Flexão de braço no solo", "grupoMuscular": "Peito", "grupoExercicio": "Flexão de Braço", "subGrupo": "Médio", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-15", "Intermediario": "4x15-20", "Avancado": "5x20-30" }, "descricao": "De barriga para baixo, mãos na largura dos ombros, empurre o corpo até estender os braços e abaixe." },
+    { "nome": "Flexão com pés elevados", "grupoMuscular": "Peito", "grupoExercicio": "Flexão de Braço", "subGrupo": "Superior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x20-30" }, "descricao": "Flexão com os pés elevados, aumentando a carga sobre o peitoral superior." },
+    { "nome": "Flexão com pegada fechada", "grupoMuscular": "Peito", "grupoExercicio": "Flexão de Braço", "subGrupo": "Médio", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x20-30" }, "descricao": "Flexão com as mãos próximas, enfatizando tríceps e peitoral interno." },
+
+    // COSTAS
+    { "nome": "Remada curvada com barra", "grupoMuscular": "Costas", "grupoExercicio": "Remada Curvada", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-12", "Avancado": "5x6-10" }, "descricao": "Tronco inclinado a 45°, puxe a barra até o abdômen e retorne, mantendo coluna neutra." },
+    { "nome": "Remada unilateral com halteres", "grupoMuscular": "Costas", "grupoExercicio": "Remada Unilateral", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-12", "Intermediario": "4x8-12", "Avancado": "5x6-10" }, "descricao": "Apoie um joelho e mão no banco, puxe o halter com o outro braço até a cintura e retorne controlado." },
+    { "nome": "Remada com halteres em banco inclinado", "grupoMuscular": "Costas", "grupoExercicio": "Remada Inclinada", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-12", "Intermediario": "4x8-12", "Avancado": "5x6-10" }, "descricao": "Deitado em banco inclinado, puxe os halteres em direção ao tronco e retorne." },
+    { "nome": "Remada baixa na polia (com triângulo)", "grupoMuscular": "Costas", "grupoExercicio": "Remada Baixa", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado na polia baixa, puxe o triângulo em direção ao abdômen e retorne controladamente." },
+    { "nome": "Remada curvada na polia com barra reta", "grupoMuscular": "Costas", "grupoExercicio": "Remada Curvada", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Com barra reta na polia baixa, puxe até a região abdominal e retorne mantendo controle." },
+    { "nome": "Puxada frontal na polia (pegada aberta)", "grupoMuscular": "Costas", "grupoExercicio": "Puxada Frontal", "estilo": "Puxada Vertical", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, puxe a barra com pegada aberta até a altura do peito e retorne." },
+    { "nome": "Puxada frontal com triângulo (pegada neutra)", "grupoMuscular": "Costas", "grupoExercicio": "Puxada Frontal", "estilo": "Puxada Vertical", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, puxe o triângulo com pegada neutra até o peito e retorne." },
+    { "nome": "Puxada frontal unilateral na polia", "grupoMuscular": "Costas", "grupoExercicio": "Puxada Frontal", "estilo": "Puxada Vertical", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Puxe a alça da polia com um braço até a lateral do peito e retorne." },
+    { "nome": "Puxada supinada na polia", "grupoMuscular": "Costas", "grupoExercicio": "Puxada Frontal", "estilo": "Puxada Vertical", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, puxe a barra com pegada supinada até o peito e retorne." },
+    { "nome": "Remada cavalinho (T-bar)", "grupoMuscular": "Costas", "grupoExercicio": "Remada Cavalinho", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-12", "Avancado": "5x6-10" }, "descricao": "Com barra em T, puxe a barra em direção ao abdômen e retorne." },
+    { "nome": "Remada no hammer (máquina)", "grupoMuscular": "Costas", "grupoExercicio": "Remada Hammer", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-12", "Intermediario": "4x8-12", "Avancado": "5x6-10" }, "descricao": "Sentado, puxe as alças da máquina em direção ao corpo e retorne." },
+    { "nome": "Barra fixa (pegada pronada)", "grupoMuscular": "Costas", "grupoExercicio": "Barra Fixa", "estilo": "Puxada Vertical", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "3x6-8", "Avancado": "5x8-12" }, "descricao": "Pendure com as mãos em pegada pronada e puxe o corpo até o queixo ultrapassar a barra, depois desça." },
+    { "nome": "Chin-up (barra fixa pegada supinada)", "grupoMuscular": "Costas", "grupoExercicio": "Barra Fixa", "estilo": "Puxada Vertical", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "3x6-8", "Avancado": "5x8-12" }, "descricao": "Pegada supinada na barra fixa, puxe até o queixo ultrapassar a barra e desça controladamente." },
+    { "nome": "Inverted row (remada australiana)", "grupoMuscular": "Costas", "grupoExercicio": "Inverted Row", "estilo": "Puxada Horizontal", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x10-15", "Intermediario": "4x12-15", "Avancado": "5x15-20" }, "descricao": "Deitado sob barra baixa, puxe o peito até a barra mantendo o corpo reto e retorne." },
+    { "nome": "Pullover na polia alta com barra reta", "grupoMuscular": "Costas", "grupoExercicio": "Pullover", "estilo": "Puxada Vertical", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Em pé, puxe a barra da polia alta para baixo até a frente do quadril, mantendo os braços estendidos, e retorne." },
+    { "nome": "Pullover com halteres deitado no banco", "grupoMuscular": "Costas", "grupoExercicio": "Pullover", "estilo": "Puxada Vertical", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Deitado em banco, segure halter com ambas as mãos, abaixe atrás da cabeça e retorne." },
+
+    // PERNAS
+    // Quadríceps
+    { "nome": "Agachamento livre com barra nas costas", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Barra apoiada nas costas, flexione os joelhos até 90°, volte estendendo as pernas." },
+    { "nome": "Agachamento frontal com barra", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento Frontal", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Barra apoiada na frente dos ombros, agache até 90° e volte." },
+    { "nome": "Agachamento com halteres ao lado do corpo", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento Halter", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "Não recomendado" }, "descricao": "Segure halteres ao lado do corpo, agache flexionando os joelhos até 90°, suba." },
+    { "nome": "Agachamento goblet com halter à frente", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento Goblet", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Segure um halter próximo ao peito, agache até 90° e retorne." },
+    { "nome": "Agachamento búlgaro com halteres", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento Búlgaro", "subGrupo": "Completo", "estilo": "Lunge", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Uma perna apoiada atrás em banco, desça até 90° com a outra perna e suba." },
+    { "nome": "Passada com barra", "grupoMuscular": "Quadríceps", "grupoExercicio": "Passada", "subGrupo": "Completo", "estilo": "Lunge", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Barra apoiada nas costas, dê passos largos e agache com cada perna alternadamente." },
+    { "nome": "Passada com halteres", "grupoMuscular": "Quadríceps", "grupoExercicio": "Passada", "subGrupo": "Completo", "estilo": "Lunge", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Segure halteres, dê passos largos e agache alternando as pernas." },
+    { "nome": "Step-up com halteres", "grupoMuscular": "Quadríceps", "grupoExercicio": "Step-up", "subGrupo": "Completo", "estilo": "Lunge", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Suba com uma perna em banco alto segurando halteres, volte e alterne." },
+    { "nome": "Leg press 45°", "grupoMuscular": "Quadríceps", "grupoExercicio": "Leg Press", "subGrupo": "Completo", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado no leg press, empurre a plataforma até estender as pernas, flexione sem travar." },
+    { "nome": "Agachamento no Smith", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Barra fixa na máquina, agache até 90° e suba." },
+    { "nome": "Agachamento Hack na máquina", "grupoMuscular": "Quadríceps", "grupoExercicio": "Agachamento Hack", "subGrupo": "Completo", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, pés na plataforma, flexione os joelhos e estenda." },
+    { "nome": "Cadeira extensora", "grupoMuscular": "Quadríceps", "grupoExercicio": "Cadeira Extensora", "subGrupo": "Completo", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, estenda os joelhos contra a resistência e retorne." },
+    { "nome": "Extensão de perna unilateral na polia", "grupoMuscular": "Quadríceps", "grupoExercicio": "Extensão de Perna", "subGrupo": "Completo", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Anexe tornozeleira, estenda a perna contra a resistência e retorne." },
+    { "nome": "Cadeira adutora", "grupoMuscular": "Quadríceps", "grupoExercicio": "Cadeira Adutora", "subGrupo": "Adutor", "estilo": "Adução", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, pressione as almofadas para dentro e retorne controlado." },
+
+    // Posterior de Coxa (Isquiotibiais)
+    { "nome": "Stiff com barra", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Stiff", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Barra à frente, flexione quadril mantendo coluna reta, retorne." },
+    { "nome": "Stiff com halteres", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Stiff", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Mesma execução do stiff com barra, segurando halteres." },
+    { "nome": "Stiff unilateral", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Stiff", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "Não recomendado", "Avancado": "4x8-10" }, "descricao": "Apoie uma perna atrás, flexione quadril segurando halter com a outra perna fixa." },
+    { "nome": "Levantamento terra romeno com barra", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Levantamento Terra", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Barra nas mãos, flexione quadril mantendo joelhos semiflexionados e coluna reta, retorne." },
+    { "nome": "Levantamento terra unilateral com halter", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Levantamento Terra", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "Não recomendado", "Avancado": "4x8-10" }, "descricao": "Apoie uma perna no chão, flexione quadril segurando halter com a outra perna estendida para trás." },
+    { "nome": "Mesa flexora deitado", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Mesa Flexora", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Deitado, flexione joelhos contra resistência e retorne." },
+    { "nome": "Flexora sentada", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Cadeira Flexora", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, flexione os joelhos contra resistência e retorne." },
+    { "nome": "Flexora em pé (unilateral)", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Flexora em Pé", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, flexione o joelho contra resistência com uma perna e retorne." },
+    { "nome": "Flexão de joelho com polia baixa e tornozeleira", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Flexão de Joelho", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Anexe tornozeleira, flexione o joelho contra a resistência da polia e retorne." },
+    { "nome": "Nordic ham curl", "grupoMuscular": "Posterior de Coxa", "grupoExercicio": "Nordic Curl", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "Não recomendado", "Avancado": "4x6-8" }, "descricao": "Joelhos no chão, controle a descida do corpo à frente, usando os isquiotibiais para frear." },
+
+    // Glúteos
+    { "nome": "Elevação pélvica (hip thrust) com barra", "grupoMuscular": "Glúteo", "grupoExercicio": "Elevação Pélvica", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Apoie as costas em banco, barra sobre o quadril, eleve o quadril contra a barra e retorne." },
+    { "nome": "Elevação pélvica com halter", "grupoMuscular": "Glúteo", "grupoExercicio": "Elevação Pélvica", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "Não recomendado" }, "descricao": "Apoie as costas no chão, segure halter sobre o quadril, eleve o quadril e retorne." },
+    { "nome": "Ponte de glúteo no solo (com ou sem carga)", "grupoMuscular": "Glúteo", "grupoExercicio": "Ponte de Glúteo", "estilo": "Extensão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "Não recomendado" }, "descricao": "Deitado no chão, eleve o quadril contraindo glúteos e retorne.", "sexoExclusivo": "Feminino" },
+    { "nome": "Kickback com tornozeleira na polia", "grupoMuscular": "Glúteo", "grupoExercicio": "Kickback", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em 4 apoios, com tornozeleira, estenda a perna contra resistência da polia e retorne.", "sexoExclusivo": "Feminino" },
+    { "nome": "Extensão de quadril na polia com perna estendida", "grupoMuscular": "Glúteo", "grupoExercicio": "Extensão de Quadril", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, com tornozeleira, estenda a perna para trás contra a resistência da polia.", "sexoExclusivo": "Feminino" },
+    { "nome": "Glúteo com polia em 4 apoios", "grupoMuscular": "Glúteo", "grupoExercicio": "Glúteo Polia", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Apoiado em 4 apoios, empurre a perna com tornozeleira para trás contra a polia.", "sexoExclusivo": "Feminino" },
+    { "nome": "Máquina glúteo (extensão de quadril)", "grupoMuscular": "Glúteo", "grupoExercicio": "Glúteo Máquina", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado ou em 4 apoios, empurre a alavanca para trás contra a resistência." },
+    { "nome": "Agachamento sumô com barra", "grupoMuscular": "Glúteo", "grupoExercicio": "Agachamento Sumô", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Pés mais afastados que o quadril, barra no chão, levante mantendo coluna neutra." },
+    { "nome": "Agachamento sumô com halter entre as pernas", "grupoMuscular": "Glúteo", "grupoExercicio": "Agachamento Sumô", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "Não recomendado" }, "descricao": "Segure halter entre as pernas, pés afastados, agache e suba." },
+    { "nome": "Agachamento lateral com halteres", "grupoMuscular": "Glúteo", "grupoExercicio": "Agachamento Lateral", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "Não recomendado" }, "descricao": "Dê passos laterais segurando halteres, agache e volte.", "sexoExclusivo": "Feminino" },
+    { "nome": "Passada no step", "grupoMuscular": "Glúteo", "grupoExercicio": "Passada", "estilo": "Lunge", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Suba em banco com uma perna, alternando, segurando halteres." },
+    { "nome": "Glute bridge com isometria", "grupoMuscular": "Glúteo", "grupoExercicio": "Ponte de Glúteo", "estilo": "Isometria", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x15-20s", "Intermediario": "4x12-15s", "Avancado": "Não recomendado" }, "descricao": "Eleve quadril, mantenha isometria (contração) por 20-30s, retorne.", "sexoExclusivo": "Feminino" },
+    { "nome": "Agachamento com elástico ou com isometria prolongada", "grupoMuscular": "Glúteo", "grupoExercicio": "Agachamento", "estilo": "Agachamento", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x15-20", "Avancado": "Não recomendado" }, "descricao": "Agache com elástico ao redor dos joelhos, mantenha contração isométrica.", "sexoExclusivo": "Feminino" },
+    { "nome": "Cadeira abdutora", "grupoMuscular": "Glúteo", "grupoExercicio": "Cadeira Abdutora", "estilo": "Abdução", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, afaste as pernas contra resistência e retorne." },
+    { "nome": "Abdução de perna na polia", "grupoMuscular": "Glúteo", "grupoExercicio": "Abdução de Perna", "estilo": "Abdução", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, com tornozeleira, afaste a perna contra a resistência da polia.", "sexoExclusivo": "Feminino" },
+
+    // OMBROS
+    { "nome": "Desenvolvimento militar com barra", "grupoMuscular": "Ombro", "grupoExercicio": "Desenvolvimento", "subGrupo": "Anterior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Sentado ou em pé, empurre a barra do nível dos ombros para cima, estendendo os braços." },
+    { "nome": "Desenvolvimento com halteres sentado", "grupoMuscular": "Ombro", "grupoExercicio": "Desenvolvimento", "subGrupo": "Anterior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, empurre os halteres do nível dos ombros para cima, estendendo os braços." },
+    { "nome": "Desenvolvimento Arnold com halteres", "grupoMuscular": "Ombro", "grupoExercicio": "Desenvolvimento Arnold", "subGrupo": "Anterior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, inicie com halteres na frente do peito, gire e empurre para cima." },
+    { "nome": "Desenvolvimento na máquina", "grupoMuscular": "Ombro", "grupoExercicio": "Desenvolvimento Máquina", "subGrupo": "Anterior", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Empurre as alavancas da máquina para cima até estender os braços." },
+    { "nome": "Elevação lateral com halteres", "grupoMuscular": "Ombro", "grupoExercicio": "Elevação Lateral", "subGrupo": "Lateral", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, levante os halteres lateralmente até a altura dos ombros e desça." },
+    { "nome": "Elevação lateral na polia baixa", "grupoMuscular": "Ombro", "grupoExercicio": "Elevação Lateral", "subGrupo": "Lateral", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Com cabo na polia baixa, levante o braço lateralmente até o ombro." },
+    { "nome": "Elevação frontal com halteres", "grupoMuscular": "Ombro", "grupoExercicio": "Elevação Frontal", "subGrupo": "Anterior", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, levante os halteres à frente até a altura dos ombros e desça." },
+    { "nome": "Elevação frontal na polia com corda", "grupoMuscular": "Ombro", "grupoExercicio": "Elevação Frontal", "subGrupo": "Anterior", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Com corda na polia baixa, levante os braços à frente até o ombro e retorne." },
+    { "nome": "Crucifixo invertido com halteres", "grupoMuscular": "Ombro", "grupoExercicio": "Crucifixo Invertido", "subGrupo": "Posterior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Inclinado à frente, abra os braços com halteres para trabalhar a parte posterior do ombro." },
+    { "nome": "Crucifixo invertido na polia", "grupoMuscular": "Ombro", "grupoExercicio": "Crucifixo Invertido", "subGrupo": "Posterior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "De frente para a polia, puxe os cabos lateralmente com braços estendidos." },
+    { "nome": "Posterior no peck-deck invertido", "grupoMuscular": "Ombro", "grupoExercicio": "Posterior Peck-Deck", "subGrupo": "Posterior", "estilo": "Isolador", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, abra os braços para trás contra resistência da máquina." },
+    { "nome": "Remada alta com barra", "grupoMuscular": "Ombro", "grupoExercicio": "Remada Alta", "subGrupo": "Completo", "estilo": "Puxada", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x8-10", "Avancado": "5x6-8" }, "descricao": "Segure barra com pegada pronada, puxe até o peito, cotovelos elevados." },
+    { "nome": "Remada alta com halteres", "grupoMuscular": "Ombro", "grupoExercicio": "Remada Alta", "subGrupo": "Completo", "estilo": "Puxada", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Levante halteres lateralmente até o nível dos ombros, cotovelos altos." },
+
+    // TRÍCEPS
+    { "nome": "Tríceps testa com barra reta", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Testa", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Deitado, segure barra reta e flexione os cotovelos levando a barra próxima à testa." },
+    { "nome": "Tríceps testa com barra W (EZ)", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Testa", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Igual ao tríceps testa com barra reta, porém com barra W para maior conforto." },
+    { "nome": "Tríceps francês com halteres (duas mãos)", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Francês", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado ou deitado, segure halter com ambas as mãos, flexione e estenda os cotovelos." },
+    { "nome": "Tríceps francês unilateral com halter", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Francês", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Sentado, segure halter com uma mão, flexione e estenda o cotovelo." },
+    { "nome": "Tríceps coice com halteres", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Coice", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Inclinado à frente, estenda o cotovelo para trás segurando halter." },
+    { "nome": "Tríceps com barra reta na polia", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Polia", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, empurre barra reta para baixo estendendo os cotovelos." },
+    { "nome": "Tríceps com corda na polia", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Polia", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Empurre a corda para baixo separando as pontas na extensão do cotovelo." },
+    { "nome": "Tríceps unilateral na polia", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Polia", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Empurre o cabo com uma mão estendendo o cotovelo." },
+    { "nome": "Tríceps testa com corda na polia", "grupoMuscular": "Tríceps", "grupoExercicio": "Tríceps Testa", "estilo": "Extensão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Deitado, segure a corda e flexione os cotovelos levando próximo à testa, estenda." },
+    { "nome": "Paralelas (dips)", "grupoMuscular": "Tríceps", "grupoExercicio": "Paralelas", "estilo": "Press", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "3x8-12", "Avancado": "4x8-12" }, "descricao": "Apoiado nas barras paralelas, flexione e estenda os cotovelos." },
+    { "nome": "Mergulho no banco", "grupoMuscular": "Tríceps", "grupoExercicio": "Mergulho", "estilo": "Press", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "Não recomendado" }, "descricao": "Apoie as mãos em banco, flexione cotovelos e estenda levantando o corpo." },
+
+    // BÍCEPS
+    { "nome": "Rosca direta com barra reta", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Direta", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Em pé, segure barra reta e flexione os cotovelos elevando a barra." },
+    { "nome": "Rosca com barra W (EZ)", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Direta", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Igual à rosca direta, mas com barra W para maior conforto." },
+    { "nome": "Rosca concentrada com halteres", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Concentrada", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado, apoie o braço na coxa e flexione o cotovelo com halter." },
+    { "nome": "Rosca alternada com halteres", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Alternada", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Em pé, flexione alternadamente os cotovelos com halteres." },
+    { "nome": "Rosca martelo com halteres", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Martelo", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Em pé, segure halteres com pegada neutra e flexione os cotovelos." },
+    { "nome": "Rosca Scott (bilateral e unilateral) com barra W ou na máquina", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Scott", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Apoiado no banco Scott, flexione os cotovelos levantando barra ou halter." },
+    { "nome": "Rosca no banco inclinado com halteres", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Inclinado", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-12", "Avancado": "5x8-10" }, "descricao": "Sentado inclinado, flexione os cotovelos levantando halteres." },
+    { "nome": "Rosca direta na polia com barra", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Polia", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Em pé, puxe a barra da polia flexionando os cotovelos." },
+    { "nome": "Rosca unilateral na polia", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Polia", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Flexione um cotovelo puxando o cabo da polia com uma mão." },
+    { "nome": "Rosca martelo na polia com corda", "grupoMuscular": "Bíceps", "grupoExercicio": "Rosca Martelo", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x12-15", "Avancado": "5x10-12" }, "descricao": "Segure corda, puxe flexionando os cotovelos com pegada neutra." },
+
+    // PANTURRILHAS
+    { "nome": "Elevação de gêmeos em pé com barra", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x12-15" }, "descricao": "Em pé, suba e desça na ponta dos pés com barra apoiada nas costas." },
+    { "nome": "Elevação de gêmeos com halteres", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x15-20", "Avancado": "Não recomendado" }, "descricao": "Segure halteres e suba e desça na ponta dos pés." },
+    { "nome": "Elevação de gêmeos na máquina em pé", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x20", "Intermediario": "4x15-20", "Avancado": "5x12-15" }, "descricao": "Em pé, empurre a plataforma para cima ficando na ponta dos pés." },
+    { "nome": "Elevação de gêmeos sentado com halter nos joelhos", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario"], "sugerirRepeticoes": { "Iniciante": "3x20", "Intermediario": "4x15-20", "Avancado": "Não recomendado" }, "descricao": "Sentado, com halter nos joelhos, eleve os calcanhares." },
+    { "nome": "Elevação de gêmeos na máquina sentada", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x20", "Intermediario": "4x15-20", "Avancado": "5x12-15" }, "descricao": "Sentado, empurre a plataforma para cima elevando os calcanhares." },
+    { "nome": "Panturrilha no leg press", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Elevação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x20", "Intermediario": "4x15-20", "Avancado": "5x12-15" }, "descricao": "Empurre a plataforma do leg press apenas com a ponta dos pés." },
+    { "nome": "Pular corda", "grupoMuscular": "Panturrilha", "grupoExercicio": "Elevação de Gêmeos", "estilo": "Cardio", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "3x30s", "Intermediario": "4x45s", "Avancado": "5x1min" }, "descricao": "Salte repetidamente com corda, focando na ponta dos pés." },
+
+    // ABDÔMEN
+    { "nome": "Abdominal crunch no solo", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Crunch", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20", "Intermediario": "4x20-25", "Avancado": "5x25-30" }, "descricao": "Deitado, eleve o tronco contraindo o abdômen e volte." },
+    { "nome": "Abdominal infra com elevação de pernas", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Infra", "estilo": "Flexão", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x12-15", "Intermediario": "4x15-20", "Avancado": "5x20-25" }, "descricao": "Deitado, eleve as pernas retas e desça controlado." },
+    { "nome": "Abdominal canivete", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Canivete", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x20-25" }, "descricao": "Deitado, eleve pernas e tronco simultaneamente, tocando os pés." },
+    { "nome": "Abdominal oblíquo (torção lateral)", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Oblíquo", "estilo": "Rotação", "tipo": "isolador", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15", "Intermediario": "4x20", "Avancado": "5x25" }, "descricao": "Deitado, torça o tronco lateralmente, contraindo oblíquos." },
+    { "nome": "Bicicleta no solo", "grupoMuscular": "Core", "grupoExercicio": "Bicicleta", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x20", "Intermediario": "4x30", "Avancado": "5x40" }, "descricao": "Deitado, simule pedalada com pernas e toque cotovelo no joelho oposto." },
+    { "nome": "Abdominal com roda (ab wheel)", "grupoMuscular": "Core", "grupoExercicio": "Ab Wheel", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-15", "Avancado": "5x15-20" }, "descricao": "De joelhos, role a roda para frente e volte controlado." },
+    { "nome": "Abdominal com halter no peito", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Crunch", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x20-25" }, "descricao": "Deitado, segure halter no peito e eleve o tronco." },
+    { "nome": "Abdominal na polia alta (cabo crunch)", "grupoMuscular": "Core", "grupoExercicio": "Abdominal Polia", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x15-20", "Avancado": "5x20-25" }, "descricao": "Ajoelhado, puxe a corda da polia flexionando o tronco." },
+    { "nome": "Elevação de pernas na barra fixa", "grupoMuscular": "Core", "grupoExercicio": "Elevação de Pernas", "estilo": "Flexão", "tipo": "composto", "dificuldade": ["Intermediario", "Avançado"], "sugerirRepeticoes": { "Iniciante": "Não recomendado", "Intermediario": "4x10-15", "Avancado": "5x15-20" }, "descricao": "Pendure-se na barra e eleve as pernas retas." },
+    { "nome": "Prancha", "grupoMuscular": "Core", "grupoExercicio": "Prancha", "estilo": "Isometria", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x20s", "Intermediario": "4x30-45s", "Avancado": "5x60s" }, "descricao": "Sustente o corpo reto apoiado em antebraços e pés." },
+    { "nome": "Prancha lateral", "grupoMuscular": "Core", "grupoExercicio": "Prancha", "estilo": "Isometria", "tipo": "composto", "dificuldade": ["Iniciante", "Intermediario", "Avancado"], "sugerirRepeticoes": { "Iniciante": "3x15-20s", "Intermediario": "4x30s", "Avancado": "5x45-60s" }, "descricao": "Apoie um antebraço e lateral do pé, mantendo o corpo reto." }
+];
+
+        const DICAS = [
+            { titulo: "1. Alimentação e Hidratação", texto: "Consuma proteínas suficientes para a recuperação muscular e carboidratos para energia. Beba bastante água antes, durante e após o treino." },
+            { titulo: "2. Descanso e Recuperação", texto: "Dormir de 7 a 9 horas por noite é crucial para a recuperação muscular e produção hormonal. O crescimento acontece durante o descanso, não apenas no treino." },
+            { titulo: "3. Progressão de Carga", texto: "Aumente a carga ou o número de repetições gradualmente. O progresso contínuo é a chave para a hipertrofia e aumento de força." },
+            { titulo: "4. Execução e Conexão Mente-Músculo", texto: "Priorize a técnica perfeita em cada exercício. Sinta o músculo alvo contraindo e alongando para maximizar o estímulo." }
+        ];
+
+        const DESCRICOES_TECNICAS = {
+            "Drop set": "Após a falha muscular em uma série, reduza imediatamente a carga e continue o exercício até a nova falha. Pode ser feito várias vezes.",
+            "Rest-pause": "Faça uma série até a falha, descanse por um curto período (10-20 segundos), e continue com mais algumas repetições até a falha novamente. Repita 2-3 vezes.",
+            "Superset": "Execute dois exercícios consecutivos para o mesmo grupo muscular (biset) ou para grupos musculares opostos (agonista-antagonista) sem descanso entre eles. EX: Supino Reto + Crucifixo Reto.",
+            "Pré-Exaustão": "Realize um exercício isolador para o grupo muscular alvo até a falha, seguido imediatamente por um exercício composto que trabalhe o mesmo grupo. EX: Crucifixo Reto (isolador) + Supino Reto (composto).",
+            "Pirâmide crescente": "Comece com mais repetições e menos peso, e em cada série subsequente, aumente o peso e diminua as repetições.",
+            "Pirâmide decrescente": "Comece com menos repetições e mais peso, e em cada série subsequente, diminua o peso e aumente as repetições."
+        };
+        
+        const TECNICAS_DISPONIVEIS = [
+            "Superset", "Drop set", "Rest-pause", "Pré-Exaustão", "Pirâmide crescente", "Pirâmide decrescente"
+        ];
+
+        const LIMITES_TREINO_TOTAL = {
+            "Iniciante": { min: 4, max: 6 },
+            "Intermediario": { min: 6, max: 7 },
+            "Avancado": { min: 7, max: 8 }
+        };
+
+        const PESOS_GRUPOS = {
+            1: 1.0, // Primeiro grupo principal
+            2: 0.8, // Segundo grupo
+            3: 0.5  // Terceiro e demais grupos
+        };
+
+        const GRUPOS_MUSCULARES_GRANDES = ["Peito", "Costas", "Quadríceps", "Glúteo", "Ombro"];
+
+        const LIMITES_ACESSORIOS = { // Máximo de exercícios para grupos musculares "acessórios"
+            "Panturrilha": 2,
+            "Trapézio": 2,
+            "Antebraço": 1,
+            "Core": 2
+        };
+
+        const GRUPOS_ANISTAS_ANTAGONISTAS = {
+            "Peito": "Costas",
+            "Costas": "Peito",
+            "Bíceps": "Tríceps",
+            "Tríceps": "Bíceps",
+            "Quadríceps": "Posterior de Coxa",
+            "Posterior de Coxa": "Quadríceps"
+        };
+        
+        const ESTILOS_COMPATIVEIS_SUPERSET = {
+            "Press": ["Isolador", "Press"],
+            "Puxada Vertical": ["Puxada Horizontal", "Isolador"],
+            "Puxada Horizontal": ["Puxada Vertical", "Isolador"],
+            "Agachamento": ["Isolador", "Lunge"],
+            "Extensão": ["Isolador", "Agachamento"],
+            "Abdução": ["Isolador"],
+            "Flexão": ["Isolador", "Flexão"],
+            "Rosca": ["Isolador", "Flexão"],
+            "Isolador": ["Isolador", "Composto"]
+        };
+
+
+        let gruposDisponiveis = [...new Set(EXERCICIOS.map(ex => ex.grupoMuscular))].sort();
+        let diaTreinoCount = 0;
+        let treinoSemanalGerado = [];
+        let modalDiaIndex = null;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function sortGruposMuscularesParaSelecao(gruposSelecionados) {
+            const gruposSemCore = gruposSelecionados.filter(g => g !== "Core");
+            const corePresente = gruposSelecionados.includes("Core");
+
+            const sortedGrupos = gruposSemCore.sort((a, b) => {
+                const aGrande = GRUPOS_MUSCULARES_GRANDES.includes(a);
+                const bGrande = GRUPOS_MUSCULARES_GRANDES.includes(b);
+
+                if (aGrande && !bGrande) return -1;
+                if (!aGrande && bGrande) return 1;
+                return 0;
+            });
+
+            if (corePresente) {
+                sortedGrupos.push("Core");
+            }
+            return sortedGrupos;
+        }
+
+        function adicionarDiaTreino() {
+            diaTreinoCount++;
+            const diasDeTreinoContainer = document.getElementById('diasDeTreino');
+            const diaTreinoDiv = document.createElement('div');
+            diaTreinoDiv.classList.add('treino-dia');
+            
+            const gruposParaCheckboxes = gruposDisponiveis.map(grupo => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="grupo_dia_${diaTreinoCount}_${grupo}" name="grupos_dia_${diaTreinoCount}" value="${grupo}">
+                    <label for="grupo_dia_${diaTreinoCount}_${grupo}">${grupo}</label>
+                </div>
+            `).join('');
+            
+            const tecnicasParaCheckboxes = TECNICAS_DISPONIVEIS.map(tecnica => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="tecnica_dia_${diaTreinoCount}_${tecnica.replace(/\s/g, '_')}" name="tecnicas_dia_${diaTreinoCount}" value="${tecnica}">
+                    <label for="tecnica_dia_${diaTreinoCount}_${tecnica.replace(/\s/g, '_')}">${tecnica}</label>
+                </div>
+            `).join('');
+
+            diaTreinoDiv.innerHTML = `
+                <h3>Treino Dia ${String.fromCharCode(64 + diaTreinoCount)}</h3>
+                <span class="remover" onclick="this.parentNode.remove()">x Remover</span>
+                <label for="nome_dia_${diaTreinoCount}">Nome do Treino (opcional):</label>
+                <input type="text" id="nome_dia_${diaTreinoCount}" name="nome_dia_${diaTreinoCount}" placeholder="Ex: Treino A">
+                <label>Grupos Musculares (selecione em ordem de prioridade):</label>
+                <div class="checkbox-group">
+                    ${gruposParaCheckboxes}
+                </div>
+                <div style="margin-top: 20px;">
+                    <label>Técnicas Avançadas (selecione as desejadas, máx. 2):</label>
+                    <div class="tecnicas-group">
+                        ${tecnicasParaCheckboxes}
+                    </div>
+                </div>
+            `;
+            diasDeTreinoContainer.appendChild(diaTreinoDiv);
+        }
+        
+        function getExerciciosParaGrupo(grupo, dificuldade, sexo) {
+            return EXERCICIOS.filter(ex => 
+                ex.grupoMuscular === grupo && 
+                ex.dificuldade.includes(dificuldade) &&
+                (!ex.sexoExclusivo || ex.sexoExclusivo === sexo)
+            );
+        }
+        
+        function gerarTreinoAutomatico(dificuldade, grupos_musculares_selecionados, tecnicasSelecionadas, sexo) {
+            let exerciciosSelecionados = [];
+            const limitesNivel = LIMITES_TREINO_TOTAL[dificuldade];
+            
+            let grupos_principais_sem_core = grupos_musculares_selecionados.filter(g => g !== "Core");
+            const core_selecionado = grupos_musculares_selecionados.includes("Core");
+
+            let grupos_musculares_ordenados = sortGruposMuscularesParaSelecao(grupos_principais_sem_core);
+            
+            let numTotalExercicios = Math.min(Math.max(grupos_musculares_ordenados.length * 2, limitesNivel.min), limitesNivel.max);
+            
+            const pesosAtivos = grupos_musculares_ordenados.map((_, index) => PESOS_GRUPOS[Math.min(index + 1, 3)] || PESOS_GRUPOS[3]);
+            const somaPesos = pesosAtivos.reduce((a, b) => a + b, 0);
+
+            const numExerciciosPorGrupo = {};
+            grupos_musculares_ordenados.forEach((grupo, index) => {
+                let num = Math.round((pesosAtivos[index] / somaPesos) * numTotalExercicios);
+                numExerciciosPorGrupo[grupo] = num > 0 ? num : 1;
+            });
+            
+            grupos_musculares_ordenados.forEach(grupo => {
+                if (LIMITES_ACESSORIOS[grupo] && grupo !== "Core") {
+                    numExerciciosPorGrupo[grupo] = Math.min(numExerciciosPorGrupo[grupo], LIMITES_ACESSORIOS[grupo]);
+                }
+            });
+
+            let somaAtual = Object.values(numExerciciosPorGrupo).reduce((a, b) => a + b, 0);
+            while (somaAtual > numTotalExercicios) {
+                const grupoMaior = Object.keys(numExerciciosPorGrupo).reduce((a, b) => numExerciciosPorGrupo[a] > numExerciciosPorGrupo[b] ? a : b);
+                if (numExerciciosPorGrupo[grupoMaior] > 1 && !LIMITES_ACESSORIOS[grupoMaior]) {
+                    numExerciciosPorGrupo[grupoMaior]--;
+                    somaAtual--;
+                } else {
+                    break;
+                }
+            }
+            while (somaAtual < numTotalExercicios) {
+                const grupoMenor = Object.keys(numExerciciosPorGrupo).reduce((a, b) => numExerciciosPorGrupo[a] < numExerciciosPorGrupo[b] ? a : b);
+                if (!LIMITES_ACESSORIOS[grupoMenor] || numExerciciosPorGrupo[grupoMenor] < LIMITES_ACESSORIOS[grupoMenor]) {
+                    numExerciciosPorGrupo[grupoMenor]++;
+                    somaAtual++;
+                } else {
+                    const gruposParaAumentar = grupos_musculares_ordenados.filter(g => !LIMITES_ACESSORIOS[g] || numExerciciosPorGrupo[g] < LIMITES_ACESSORIOS[g]);
+                    if (gruposParaAumentar.length > 0) {
+                        numExerciciosPorGrupo[gruposParaAumentar[Math.floor(Math.random() * gruposParaAumentar.length)]]++;
+                        somaAtual++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            let gruposDeExerciciosUsados = new Set();
+            for (const grupo of grupos_musculares_ordenados) {
+                const numParaAdicionar = numExerciciosPorGrupo[grupo];
+                let exerciciosDoGrupo = getExerciciosParaGrupo(grupo, dificuldade, sexo);
+                
+                let exerciciosDisponiveis = exerciciosDoGrupo.filter(ex => 
+                    !exerciciosSelecionados.some(selectedEx => selectedEx.nome === ex.nome) &&
+                    (!ex.grupoExercicio || !gruposDeExerciciosUsados.has(ex.grupoExercicio))
+                );
+                
+                shuffleArray(exerciciosDisponiveis);
+                
+                let subGruposUsados = new Set();
+                let estilosUsados = new Set();
+                let tempExerciciosAdicionados = [];
+
+                for (const exercicio of exerciciosDisponiveis) {
+                    const hasSubGroup = exercicio.subGrupo;
+                    const hasEstilo = exercicio.estilo;
+
+                    const isSubGroupNovel = hasSubGroup ? !subGruposUsados.has(exercicio.subGrupo) : true;
+                    const isEstiloNovel = hasEstilo ? !estilosUsados.has(exercicio.estilo) : true;
+                    
+                    const isGrupoExercicioNovel = exercicio.grupoExercicio ? !gruposDeExerciciosUsados.has(exercicio.grupoExercicio) : true;
+
+                    if (tempExerciciosAdicionados.length < numParaAdicionar && isSubGroupNovel && isEstiloNovel && isGrupoExercicioNovel) {
+                        tempExerciciosAdicionados.push(exercicio);
+                        if (hasSubGroup) subGruposUsados.add(exercicio.subGrupo);
+                        if (hasEstilo) estilosUsados.add(exercicio.estilo);
+                        if (exercicio.grupoExercicio) gruposDeExerciciosUsados.add(exercicio.grupoExercicio);
+                    }
+                }
+
+                let restantes = exerciciosDisponiveis.filter(ex => 
+                    !tempExerciciosAdicionados.some(tempEx => tempEx.nome === ex.nome)
+                );
+                shuffleArray(restantes);
+                while (tempExerciciosAdicionados.length < numParaAdicionar && restantes.length > 0) {
+                    const ex = restantes.shift();
+                    if (!ex.grupoExercicio || !gruposDeExerciciosUsados.has(ex.grupoExercicio)) {
+                        tempExerciciosAdicionados.push(ex);
+                        if (ex.grupoExercicio) gruposDeExerciciosUsados.add(ex.grupoExercicio);
+                    }
+                }
+                
+                exerciciosSelecionados = exerciciosSelecionados.concat(tempExerciciosAdicionados);
+            }
+            
+            if (core_selecionado) {
+                const numCore = LIMITES_ACESSORIOS["Core"];
+                let exerciciosCore = getExerciciosParaGrupo("Core", dificuldade, sexo);
+                shuffleArray(exerciciosCore);
+                exerciciosSelecionados = exerciciosSelecionados.concat(exerciciosCore.slice(0, numCore));
+            }
+
+            if (tecnicasSelecionadas && tecnicasSelecionadas.length > 0) {
+                aplicarTecnicasAvancadas(exerciciosSelecionados, dificuldade, tecnicasSelecionadas);
+            }
+
+            const treinoPrincipal = exerciciosSelecionados.filter(ex => ex.grupoMuscular !== "Core");
+            const treinoCore = exerciciosSelecionados.filter(ex => ex.grupoMuscular === "Core");
+
+            treinoPrincipal.sort((a, b) => {
+                return grupos_musculares_ordenados.indexOf(a.grupoMuscular) - grupos_musculares_ordenados.indexOf(b.grupoMuscular);
+            });
+            
+            return treinoPrincipal.concat(treinoCore);
+        }
+
+        function aplicarTecnicasAvancadas(treino, dificuldade, tecnicasDesejadas) {
+            let exerciciosComTecnicas = 0;
+            const MAX_TECNICAS_POR_TREINO = 2;
+            
+            const treinoParaTecnicas = [...treino].filter(ex => ex.grupoMuscular !== "Core" && !ex.tecnica);
+            shuffleArray(treinoParaTecnicas);
+
+            for (const tecnica of tecnicasDesejadas) {
+                if (exerciciosComTecnicas >= MAX_TECNICAS_POR_TREINO) break;
+
+                if (tecnica === "Superset") {
+                    let supersetAplicado = false;
+                    for (let i = 0; i < treinoParaTecnicas.length; i++) {
+                        if (exerciciosComTecnicas >= MAX_TECNICAS_POR_TREINO) break;
+                        const ex1 = treinoParaTecnicas[i];
+                        if (ex1.tecnica) continue;
+
+                        const estiloCompativeis = ESTILOS_COMPATIVEIS_SUPERSET[ex1.estilo];
+                        if (!estiloCompativeis) continue;
+
+                        let ex2 = null;
+
+                        const possiveisEx2MesmoGrupo = EXERCICIOS.filter(e => 
+                            e.grupoMuscular === ex1.grupoMuscular &&
+                            e.dificuldade.includes(dificuldade) &&
+                            e.nome !== ex1.nome &&
+                            !treino.some(t => t.nome === e.nome && t.tecnica) &&
+                            estiloCompativeis.includes(e.estilo)
+                        );
+                        shuffleArray(possiveisEx2MesmoGrupo);
+                        if (possiveisEx2MesmoGrupo.length > 0) {
+                            ex2 = possiveisEx2MesmoGrupo[0];
+                        }
+
+                        if (!ex2 && GRUPOS_ANISTAS_ANTAGONISTAS[ex1.grupoMuscular]) {
+                            const grupoAntagonista = GRUPOS_ANISTAS_ANTAGONISTAS[ex1.grupoMuscular];
+                            const possiveisEx2Antagonista = EXERCICIOS.filter(e =>
+                                e.grupoMuscular === grupoAntagonista &&
+                                e.dificuldade.includes(dificuldade) &&
+                                !treino.some(t => t.nome === e.nome && t.tecnica) &&
+                                estiloCompativeis.includes(e.estilo)
+                            );
+                            shuffleArray(possiveisEx2Antagonista);
+                            if (possiveisEx2Antagonista.length > 0) {
+                                ex2 = possiveisEx2Antagonista[0];
+                            }
+                        }
+
+                        if (ex2) {
+                            const indexEx1 = treino.findIndex(e => e.nome === ex1.nome);
+                            if (indexEx1 !== -1) {
+                                treino[indexEx1].tecnica = "Superset";
+                                treino[indexEx1].supersetCom = {
+                                    nome: ex2.nome,
+                                    grupoMuscular: ex2.grupoMuscular,
+                                    sugerirRepeticoes: ex2.sugerirRepeticoes[dificuldade] || 'N/A'
+                                };
+                                exerciciosComTecnicas++;
+                                supersetAplicado = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (supersetAplicado) continue;
+                } 
+                else if (tecnica === "Pré-Exaustão") {
+                    let preExaustaoAplicada = false;
+                    for (let i = 0; i < treinoParaTecnicas.length; i++) {
+                        if (exerciciosComTecnicas >= MAX_TECNICAS_POR_TREINO) break;
+
+                        const isolador = treinoParaTecnicas[i];
+                        if (isolador.tecnica || isolador.tipo !== "isolador" || isolador.grupoMuscular === "Core") continue;
+
+                        const composto = EXERCICIOS.find(e => 
+                            e.grupoMuscular === isolador.grupoMuscular &&
+                            e.tipo === "composto" &&
+                            e.dificuldade.includes(dificuldade) &&
+                            !treino.some(t => t.nome === e.nome && t.tecnica)
+                        );
+
+                        if (composto) {
+                            const indexIsolador = treino.findIndex(e => e.nome === isolador.nome);
+                            const indexComposto = treino.findIndex(e => e.nome === composto.nome);
+
+                            if (indexIsolador !== -1 && indexComposto === -1) {
+                                treino[indexIsolador].tecnica = "Pré-Exaustão";
+                                treino[indexIsolador].preExaustaoCom = {
+                                    nome: composto.nome,
+                                    grupoMuscular: composto.grupoMuscular,
+                                    sugerirRepeticoes: composto.sugerirRepeticoes[dificuldade] || 'N/A'
+                                };
+                                treino.splice(indexIsolador + 1, 0, composto); 
+                                exerciciosComTecnicas++;
+                                preExaustaoAplicada = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (preExaustaoAplicada) continue;
+                }
+                else {
+                    for (let i = 0; i < treinoParaTecnicas.length; i++) {
+                        if (exerciciosComTecnicas >= MAX_TECNICAS_POR_TREINO) break;
+
+                        const ex = treinoParaTecnicas[i];
+                        if (ex.tecnica || ex.grupoMuscular === "Core") continue; 
+
+                        const indexEx = treino.findIndex(e => e.nome === ex.nome);
+                        if (indexEx !== -1) {
+                            treino[indexEx].tecnica = tecnica;
+                            exerciciosComTecnicas++;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        function calcularIMC(peso, altura) {
+            const alturaMetros = altura / 100;
+            const imc = peso / (alturaMetros * alturaMetros);
+            return imc.toFixed(2);
+        }
+
+        function getIMCClassificacao(imc) {
+            if (imc < 18.5) return "Abaixo do peso";
+            if (imc >= 18.5 && imc < 24.9) return "Peso normal";
+            if (imc >= 25 && imc < 29.9) return "Sobrepeso";
+            if (imc >= 30 && imc < 34.9) return "Obesidade Grau I";
+            if (imc >= 35 && imc < 39.9) return "Obesidade Grau II";
+            return "Obesidade Grau III";
+        }
+        
+        function calcularPesoIdeal(altura) {
+            const alturaMetros = altura / 100;
+            const imcIdeal = 21.7; // Média de um IMC saudável (18.5 a 24.9)
+            const pesoIdeal = imcIdeal * (alturaMetros * alturaMetros);
+            return pesoIdeal.toFixed(2);
+        }
+
+        function calcularAguaRecomendada(peso) {
+            return (peso * 35).toFixed(0);
+        }
+
+        function calcularTMB(peso, altura, idade, sexo, fator_atividade) {
+            let tmb;
+            if (sexo === "Masculino") {
+                tmb = 10 * peso + 6.25 * altura - 5 * idade + 5;
+            } else {
+                tmb = 10 * peso + 6.25 * altura - 5 * idade - 161;
+            }
+            const consumoCalorico = tmb * fator_atividade;
+            return {
+                tmb: tmb.toFixed(2),
+                consumo: consumoCalorico.toFixed(2)
+            };
+        }
+        
+        function gerarPDFFinal() {
+            const nome_aluno = document.getElementById('nome_aluno').value;
+            const dificuldade = document.getElementById('dificuldade').value;
+            const objetivo = document.getElementById('objetivo').value;
+            const incluir_descricao = document.getElementById('incluir_descricao').checked;
+
+            const peso = parseFloat(document.getElementById('peso').value);
+            const altura = parseInt(document.getElementById('altura').value);
+            const idade = parseInt(document.getElementById('idade').value);
+            const sexo = document.getElementById('sexo').value;
+            const fator_atividade = parseFloat(document.getElementById('fator_atividade').value);
+
+            const imc = calcularIMC(peso, altura);
+            const pesoIdeal = calcularPesoIdeal(altura);
+            const aguaRecomendada = calcularAguaRecomendada(peso);
+            const { tmb, consumo } = calcularTMB(peso, altura, idade, sexo, fator_atividade);
+
+            const dadosNutricionais = { imc, tmb, consumo, pesoIdeal, aguaRecomendada };
+            const dadosGerais = { nome_aluno, dificuldade, objetivo };
+
+            // Reconstroi o treino a partir da pré-visualização
+            const treinoSemanalFinal = [];
+            const diasPreview = document.querySelectorAll('.treino-preview-dia');
+            
+            diasPreview.forEach(diaDiv => {
+                const nome_dia = diaDiv.querySelector('h3').textContent;
+                const grupos_musculares = diaDiv.querySelector('p').textContent.replace('Grupos: ', '').split(', ');
+                const exerciciosDoDia = [];
+                const exercicioDivs = diaDiv.querySelectorAll('.treino-item');
+                exercicioDivs.forEach(exDiv => {
+                    const nome = exDiv.querySelector('.exercicio-nome').textContent;
+                    const reps = exDiv.querySelector('.exercicio-reps').value;
+                    const descanso = exDiv.querySelector('.exercicio-descanso').value;
+                    const descricao = exDiv.querySelector('.exercicio-descricao').value;
+                    const grupoMuscular = exDiv.dataset.grupoMuscular;
+
+                    const exercicioAtual = { nome, grupoMuscular, sugerirRepeticoes: {}, descanso, descricao };
+                    exercicioAtual.sugerirRepeticoes[dificuldade] = reps;
+                    
+                    const tecnicaInfo = exDiv.querySelector('.tecnica-info');
+                    if(tecnicaInfo) {
+                        const tecnica = tecnicaInfo.textContent.match(/Técnica: (.+)/)?.[1];
+                        if (tecnica) exercicioAtual.tecnica = tecnica;
+                    }
+
+                    exerciciosDoDia.push(exercicioAtual);
+                });
+                treinoSemanalFinal.push({ nome_dia, grupos_musculares: grupos_musculares, treino: exerciciosDoDia });
+            });
+
+            gerarPdfTreinoSemanal(treinoSemanalFinal, dadosGerais, incluir_descricao, dadosNutricionais);
+        }
+
+        function gerarTreino() {
+            const form = document.getElementById('treinoForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const nome_aluno = document.getElementById('nome_aluno').value;
+            const dificuldade = document.getElementById('dificuldade').value;
+            const objetivo = document.getElementById('objetivo').value;
+            const sexo = document.getElementById('sexo').value;
+            
+            const diasTreino = document.querySelectorAll('.treino-dia');
+            treinoSemanalGerado = [];
+
+            if (diasTreino.length === 0) {
+                alert("Por favor, adicione pelo menos um dia de treino.");
+                return;
+            }
+
+            let formularioValido = true;
+            diasTreino.forEach((dia, index) => {
+                let nomeDia = dia.querySelector('input[name^="nome_dia_"]').value;
+                if (!nomeDia) {
+                    nomeDia = `Treino ${String.fromCharCode(65 + index)}`;
+                }
+
+                const gruposMusculares = Array.from(dia.querySelectorAll('input[name^="grupos_dia_"]:checked'))
+                                                     .map(checkbox => checkbox.value);
+                
+                if (gruposMusculares.length === 0) {
+                     alert(`Por favor, selecione pelo menos um grupo muscular para o treino "${nomeDia}".`);
+                     formularioValido = false;
+                     return;
+                }
+
+                const tecnicasSelecionadas = Array.from(dia.querySelectorAll('input[name^="tecnicas_dia_"]:checked'))
+                                                         .map(checkbox => checkbox.value);
+                
+                if (tecnicasSelecionadas.length > 2) {
+                    alert(`No treino "${nomeDia}", você selecionou ${tecnicasSelecionadas.length} técnicas. Por favor, selecione no máximo 2 técnicas por treino.`);
+                    formularioValido = false;
+                    return;
+                }
+
+                const treinoDoDia = gerarTreinoAutomatico(dificuldade, gruposMusculares, tecnicasSelecionadas, sexo);
+                
+                treinoSemanalGerado.push({
+                    nome_dia: nomeDia,
+                    grupos_musculares: gruposMusculares,
+                    tecnicas_selecionadas: tecnicasSelecionadas,
+                    treino: treinoDoDia
+                });
+            });
+
+            if (!formularioValido) {
+                return;
+            }
+            
+            renderizarPreview(treinoSemanalGerado);
+            document.getElementById('formularioInicial').style.display = 'none';
+            document.getElementById('treinoPreview').style.display = 'block';
+        }
+
+        function renderizarPreview(treinoSemanal) {
+            const container = document.getElementById('treinosPreviewContainer');
+            container.innerHTML = '';
+
+            treinoSemanal.forEach((dia, diaIndex) => {
+                const diaDiv = document.createElement('div');
+                diaDiv.classList.add('treino-dia', 'treino-preview-dia');
+                
+                let gruposFormatados = dia.grupos_musculares.join(', ');
+                if (gruposFormatados.length > 80) { // Limita o tamanho do texto no preview para não quebrar o layout
+                    gruposFormatados = gruposFormatados.substring(0, 80) + '...';
+                }
+
+                diaDiv.innerHTML = `
+                    <h3>${dia.nome_dia}</h3>
+                    <p><strong>Grupos:</strong> ${gruposFormatados}</p>
+                    <div class="treino-container" id="treino-dia-${diaIndex}" ondragover="allowDrop(event)" ondrop="drop(event, ${diaIndex})"></div>
+                `;
+                container.appendChild(diaDiv);
+
+                const treinoContainer = diaDiv.querySelector('.treino-container');
+                dia.treino.forEach((exercicio, exercicioIndex) => {
+                    renderizarExercicio(exercicio, treinoContainer, diaIndex, exercicioIndex);
+                });
+                
+                const addBtn = document.createElement('button');
+                addBtn.className = 'adicionar-exercicio-btn';
+                addBtn.textContent = '+ Adicionar Exercício';
+                addBtn.onclick = () => abrirModalExercicios(diaIndex);
+                treinoContainer.appendChild(addBtn);
+            });
+        }
+        
+        function renderizarExercicio(exercicio, container, diaIndex, exercicioIndex) {
+            const exercicioDiv = document.createElement('div');
+            exercicioDiv.classList.add('treino-item');
+            exercicioDiv.setAttribute('draggable', true);
+            exercicioDiv.dataset.diaIndex = diaIndex;
+            exercicioDiv.dataset.exercicioIndex = exercicioIndex;
+            exercicioDiv.dataset.grupoMuscular = exercicio.grupoMuscular;
+
+            exercicioDiv.ondragstart = (event) => drag(event, diaIndex, exercicioIndex);
+            exercicioDiv.ondragenter = (event) => { event.target.closest('.treino-item')?.classList.add('drag-over'); };
+            exercicioDiv.ondragleave = (event) => { event.target.closest('.treino-item')?.classList.remove('drag-over'); };
+            exercicioDiv.ondragend = (event) => {
+                const items = document.querySelectorAll('.treino-item');
+                items.forEach(item => item.classList.remove('dragging', 'drag-over'));
+            };
+
+            let tecnicasHTML = '';
+            if (exercicio.tecnica) {
+                const descricaoTecnica = DESCRICOES_TECNICAS[exercicio.tecnica] || '';
+                tecnicasHTML = `
+                    <p class="tecnica-info">
+                        Técnica: ${exercicio.tecnica}<br>
+                        <small>${descricaoTecnica}</small>
+                    </p>
+                `;
+            }
+
+            exercicioDiv.innerHTML = `
+                <span class="remover" onclick="removerExercicio(this)">x</span>
+                <div class="treino-item-header">
+                    <span class="grip-handle"><span></span><span></span><span></span></span>
+                    <h4><span class="exercicio-nome">${exercicio.nome}</span></h4>
+                </div>
+                <div class="treino-item-body">
+                    <div class="input-group">
+                        <label>Séries/Reps:</label>
+                        <input type="text" class="exercicio-reps" value="${exercicio.sugerirRepeticoes[document.getElementById('dificuldade').value] || 'N/A'}" placeholder="Ex: 3x12">
+                    </div>
+                    <div class="input-group">
+                        <label>Descanso:</label>
+                        <input type="text" class="exercicio-descanso" value="${exercicio.descanso || '60-90s'}" placeholder="Ex: 60-90s">
+                    </div>
+                </div>
+                <div>
+                    <label>Descrição:</label>
+                    <textarea class="exercicio-descricao" placeholder="Descrição opcional">${exercicio.descricao || ''}</textarea>
+                </div>
+                ${tecnicasHTML}
+            `;
+            container.appendChild(exercicioDiv);
+            
+            const nomeSpan = exercicioDiv.querySelector('.exercicio-nome');
+            nomeSpan.onclick = () => {
+                const nomeAtual = nomeSpan.textContent;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = nomeAtual;
+                input.classList.add('exercicio-nome');
+                input.onblur = () => {
+                    nomeSpan.textContent = input.value;
+                    nomeSpan.style.display = 'inline';
+                    input.remove();
+                };
+                input.onkeydown = (e) => {
+                    if (e.key === 'Enter') {
+                        input.blur();
+                    }
+                };
+                nomeSpan.style.display = 'none';
+                nomeSpan.parentNode.appendChild(input);
+                input.focus();
+            };
+        }
+        
+        // Função para abrir o modal de seleção de exercícios
+        function abrirModalExercicios(diaIndex) {
+            modalDiaIndex = diaIndex;
+            const diaDeTreino = treinoSemanalGerado[diaIndex];
+            const gruposDoDia = diaDeTreino.grupos_musculares;
+            const dificuldade = document.getElementById('dificuldade').value;
+            const sexo = document.getElementById('sexo').value;
+
+            const exerciciosFiltrados = EXERCICIOS.filter(ex => 
+                gruposDoDia.includes(ex.grupoMuscular) &&
+                ex.dificuldade.includes(dificuldade) &&
+                (!ex.sexoExclusivo || ex.sexoExclusivo === sexo)
+            );
+            
+            const exerciciosListDiv = document.getElementById('exerciciosList');
+            exerciciosListDiv.innerHTML = '';
+            
+            exerciciosFiltrados.forEach(ex => {
+                const sugestaoDiv = document.createElement('div');
+                sugestaoDiv.classList.add('exercicio-sugestao');
+                sugestaoDiv.textContent = `${ex.nome} (${ex.grupoMuscular})`;
+                sugestaoDiv.onclick = () => sugestaoDiv.classList.toggle('selected');
+                exerciciosListDiv.appendChild(sugestaoDiv);
+            });
+            
+            document.getElementById('exercicioModal').style.display = 'flex';
+        }
+
+        // Nova função para adicionar os exercícios selecionados de uma vez
+        function adicionarExerciciosSelecionados() {
+            if (modalDiaIndex === null) return;
+
+            const selectedExercises = document.querySelectorAll('.exercicio-sugestao.selected');
+            const dificuldade = document.getElementById('dificuldade').value;
+
+            selectedExercises.forEach(el => {
+                const nomeExercicio = el.textContent.split(' (')[0];
+                const exercicioOriginal = EXERCICIOS.find(ex => ex.nome === nomeExercicio);
+
+                if (exercicioOriginal) {
+                    const novoExercicio = {
+                        ...exercicioOriginal,
+                        sugerirRepeticoes: {
+                            [dificuldade]: exercicioOriginal.sugerirRepeticoes[dificuldade]
+                        },
+                        descanso: "60-90s"
+                    };
+                    treinoSemanalGerado[modalDiaIndex].treino.push(novoExercicio);
+                }
+            });
+
+            renderizarPreview(treinoSemanalGerado);
+            fecharModal();
+        }
+
+        // Função para fechar o modal
+        function fecharModal() {
+            document.getElementById('exercicioModal').style.display = 'none';
+            // Limpar seleção ao fechar
+            const selectedExercises = document.querySelectorAll('.exercicio-sugestao.selected');
+            selectedExercises.forEach(el => el.classList.remove('selected'));
+        }
+
+        function removerExercicio(btn) {
+            const exercicioDiv = btn.closest('.treino-item');
+            const diaIndex = parseInt(exercicioDiv.dataset.diaIndex);
+            const exercicioIndex = parseInt(exercicioDiv.dataset.exercicioIndex);
+            
+            if (treinoSemanalGerado[diaIndex] && treinoSemanalGerado[diaIndex].treino[exercicioIndex]) {
+                 treinoSemanalGerado[diaIndex].treino.splice(exercicioIndex, 1);
+            }
+
+            renderizarPreview(treinoSemanalGerado);
+        }
+
+        function voltarParaFormulario() {
+            document.getElementById('formularioInicial').style.display = 'block';
+            document.getElementById('treinoPreview').style.display = 'none';
+            treinoSemanalGerado = []; // Limpa os dados do preview
+        }
+
+        function drag(event, diaIndex, exercicioIndex) {
+            event.dataTransfer.setData("text/plain", JSON.stringify({ diaIndex, exercicioIndex }));
+            setTimeout(() => {
+                event.target.classList.add('dragging');
+            }, 0);
+        }
+
+        function allowDrop(event) {
+            event.preventDefault();
+            const targetElement = event.target.closest('.treino-item');
+            if (targetElement && !targetElement.classList.contains('drag-over')) {
+                const items = document.querySelectorAll('.treino-item.drag-over');
+                items.forEach(item => item.classList.remove('drag-over'));
+                targetElement.classList.add('drag-over');
+            }
+        }
+        
+        function drop(event, targetDiaIndex) {
+            event.preventDefault();
+            const data = JSON.parse(event.dataTransfer.getData("text/plain"));
+            const { diaIndex: sourceDiaIndex, exercicioIndex: sourceExercicioIndex } = data;
+            
+            const sourceItem = treinoSemanalGerado[sourceDiaIndex].treino[sourceExercicioIndex];
+            
+            let targetElement = event.target.closest('.treino-item');
+            let targetIndex;
+            
+            if (targetElement) {
+                targetIndex = Array.from(targetElement.parentNode.children).indexOf(targetElement);
+            } else {
+                targetIndex = treinoSemanalGerado[targetDiaIndex].treino.length;
+                if (event.target.classList.contains('adicionar-exercicio-btn')) {
+                    targetIndex--;
+                }
+            }
+            
+            const [movedItem] = treinoSemanalGerado[sourceDiaIndex].treino.splice(sourceExercicioIndex, 1);
+            
+            if (sourceDiaIndex === targetDiaIndex && targetIndex > sourceExercicioIndex) {
+                targetIndex--;
+            }
+            treinoSemanalGerado[targetDiaIndex].treino.splice(targetIndex, 0, movedItem);
+
+            renderizarPreview(treinoSemanalGerado);
+        }
+        
+        function gerarPdfTreinoSemanal(treino_semanal, dados_gerais, incluir_descricao, dados_nutricionais) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'p', format: 'a4' });
+            
+            let y = 15;
+            const margin = 15;
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+
+            doc.setFontSize(26);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(30, 58, 95);
+            doc.text("Plano de Treino Semanal", pageWidth / 2, y, { align: "center" });
+            y += 12;
+            
+            doc.setFontSize(18);
+            doc.setTextColor(51, 51, 51);
+            doc.text(`Aluno: ${dados_gerais.nome_aluno}`, margin, y);
+            y += 10;
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Nível: ${dados_gerais.dificuldade} | Objetivo: ${dados_gerais.objetivo}`, margin, y);
+            y += 10;
+            doc.text(`Data de Criação: ${new Date().toLocaleDateString('pt-BR')}`, margin, y);
+            y += 20;
+
+            if (y > pageHeight - 50) {
+                 doc.addPage();
+                 y = 15;
+            }
+            doc.setFontSize(18);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(30, 58, 95);
+            doc.text("Análise Nutricional", margin, y);
+            doc.line(margin, y + 2, pageWidth - margin, y + 2);
+            y += 8;
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(51, 51, 51);
+            const imc_classificacao = getIMCClassificacao(dados_nutricionais.imc);
+            doc.text(`IMC: ${dados_nutricionais.imc} (${imc_classificacao})`, margin, y);
+            doc.text(`TMB: ${dados_nutricionais.tmb} kcal/dia`, margin, y + 8);
+            doc.text(`Consumo Calórico Recomendado: ${dados_nutricionais.consumo} kcal/dia`, margin, y + 16);
+            doc.text(`Peso Ideal: ${dados_nutricionais.pesoIdeal} kg`, margin, y + 24);
+            doc.text(`Água Recomendada: ${dados_nutricionais.aguaRecomendada} ml/dia`, margin, y + 32);
+            y += 40;
+            
+            if (y > pageHeight - 40) {
+                doc.addPage();
+                y = 15;
+            }
+            doc.setFontSize(18);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(30, 58, 95);
+            doc.text("Aquecimento (5-10 minutos)", margin, y);
+            doc.line(margin, y + 2, pageWidth - margin, y + 2);
+            y += 8;
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(51, 51, 51);
+            const aquecimentoText = "Inicie com 5 minutos de cardio leve (esteira, bicicleta) e depois faça alongamentos dinâmicos.";
+            const aquecimentoLinhas = doc.splitTextToSize(aquecimentoText, pageWidth - margin * 2);
+            doc.text(aquecimentoLinhas, margin, y);
+            y += (aquecimentoLinhas.length * 8) + 12;
+            
+            treino_semanal.forEach(dia => {
+                if (y > pageHeight - 60) {
+                    doc.addPage();
+                    y = 15;
+                }
+
+                doc.setFontSize(18);
+                doc.setFont("helvetica", "bold");
+                doc.setTextColor(30, 58, 95);
+                doc.text(`Treino ${dia.nome_dia}`, margin, y);
+                doc.line(margin, y + 2, pageWidth - margin, y + 2);
+                y += 8;
+                doc.setFontSize(16);
+                doc.setFont("helvetica", "normal");
+                doc.setTextColor(51, 51, 51);
+                doc.text(`Grupos musculares: ${dia.grupos_musculares.join(', ')}`, margin, y);
+                y += 10;
+
+                const bodyData = [];
+                let exercicioNum = 1;
+                dia.treino.forEach((item) => {
+                    const descanso = item.descanso || 'N/A';
+                    const reps = item.sugerirRepeticoes[dados_gerais.dificuldade] || 'N/A';
+                    
+                    let obs = '';
+                    if (item.tecnica) {
+                        obs = `Técnica: ${item.tecnica}`;
+                    }
+
+                    bodyData.push([exercicioNum++, item.nome, reps, descanso, obs]);
+                    
+                    if (incluir_descricao) {
+                        bodyData.push([{ content: `Descrição: ${item.descricao}`, colSpan: 5, styles: { fontSize: 10, fontStyle: 'italic' } }]);
+                    }
+                });
+
+                doc.autoTable({
+                    startY: y + 5,
+                    head: [['#', 'Exercício', 'Séries/Reps', 'Descanso', 'Observações']],
+                    body: bodyData,
+                    theme: 'striped',
+                    headStyles: { fillColor: [30, 58, 95], fontSize: 14 },
+                    alternateRowStyles: { fillColor: [248, 250, 252] },
+                    styles: { fontSize: 12, cellPadding: 3, overflow: 'linebreak' },
+                    columnStyles: {
+                        0: { cellWidth: 10 },
+                        1: { cellWidth: 70 },
+                        2: { cellWidth: 35 },
+                        3: { cellWidth: 25 },
+                        4: { cellWidth: 40 }
+                    }
+                });
+                
+                y = doc.lastAutoTable.finalY + 10;
+            });
+            
+            if (y > pageHeight - 100) {
+                doc.addPage();
+                y = 15;
+            }
+            
+            doc.setFontSize(18);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(30, 58, 95);
+            doc.text("Dicas para Maximizar seus Resultados", margin, y);
+            doc.line(margin, y + 2, pageWidth - margin, y + 2);
+            y += 10;
+
+            const dicasBody = DICAS.map(dica => [dica.titulo, dica.texto]);
+
+            doc.autoTable({
+                startY: y,
+                head: [['Tópico', 'Explicação']],
+                body: dicasBody,
+                theme: 'striped',
+                headStyles: { fillColor: [30, 58, 95], fontSize: 14 },
+                alternateRowStyles: { fillColor: [248, 250, 252] },
+                styles: { fontSize: 12, cellPadding: 3, overflow: 'linebreak' },
+                columnStyles: {
+                    0: { cellWidth: 50 },
+                    1: { cellWidth: pageWidth - margin * 2 - 50 }
+                }
+            });
+            
+            y = doc.lastAutoTable.finalY + 10;
+
+            const tecnicasAplicadasNesteTreino = new Set();
+            treino_semanal.forEach(dia => {
+                dia.treino.forEach(exercicio => {
+                    if (exercicio.tecnica) {
+                        tecnicasAplicadasNesteTreino.add(exercicio.tecnica);
+                    }
+                });
+            });
+
+            if (tecnicasAplicadasNesteTreino.size > 0) {
+                if (y > pageHeight - (tecnicasAplicadasNesteTreino.size * 30 + 40)) {
+                    doc.addPage();
+                    y = 15;
+                }
+
+                doc.setFontSize(18);
+                doc.setFont("helvetica", "bold");
+                doc.setTextColor(30, 58, 95);
+                doc.text("Entendendo as Técnicas Avançadas", margin, y);
+                doc.line(margin, y + 2, pageWidth - margin, y + 2);
+                y += 10;
+
+                const tecnicasBody = [];
+                tecnicasAplicadasNesteTreino.forEach(tecnica => {
+                    if (DESCRICOES_TECNICAS[tecnica]) {
+                        tecnicasBody.push([tecnica, DESCRICOES_TECNICAS[tecnica]]);
+                    }
+                });
+
+                doc.autoTable({
+                    startY: y,
+                    head: [['Técnica', 'Descrição']],
+                    body: tecnicasBody,
+                    theme: 'striped',
+                    headStyles: { fillColor: [30, 58, 95], fontSize: 14 },
+                    alternateRowStyles: { fillColor: [248, 250, 252] },
+                    styles: { fontSize: 12, cellPadding: 3, overflow: 'linebreak' },
+                    columnStyles: {
+                        0: { cellWidth: 50 },
+                        1: { cellWidth: pageWidth - margin * 2 - 50 }
+                    }
+                });
+                y = doc.lastAutoTable.finalY + 10;
+            }
+            
+            doc.setFontSize(12);
+            doc.setTextColor(150, 150, 150);
+            doc.text(`Gerado por Your Trainer Partner para: ${dados_gerais.nome_aluno} em ${new Date().toLocaleDateString('pt-BR')}`, pageWidth / 2, doc.internal.pageSize.getHeight() - 10, { align: "center" });
+            
+            doc.save(`treino_semanal_${dados_gerais.nome_aluno}.pdf`);
+        }
+
+        window.onload = function() {
+            adicionarDiaTreino();
+            const form = document.getElementById('treinoForm');
+            form.addEventListener('submit', function(e) { e.preventDefault(); });
+        };
+    </script>
+</body>
+</html>
